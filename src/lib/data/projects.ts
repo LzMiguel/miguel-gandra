@@ -3,20 +3,22 @@ import { Project } from '@/types'
 export const projects: Project[] = [
   {
     id: 'proj-1',
-    title: 'Sistema de Avaliação de Riscos Automatizado',
+    title: 'Automacao de coleta de dados de planilha de cotrole',
     description:
-      'Planilha Excel avançada com VBA para avaliação automática de riscos empresariais. Inclui escalas de impacto/probabilidade, mapeamento de processos e geração automática de relatórios de compliance.',
-    technologies: ['Excel', 'VBA', 'JSON', 'API Integration'],
-    githubUrl: 'https://github.com/luizmiguel/risk-assessment-system',
+      'Planilha Excel com VBA para automação da coleta e análise de dados de pedidos e avaliacao de metas.',
+    technologies: ['Excel', 'VBA'],
+    githubUrl: 'https://github.com/luizmiguel/risk-assessment-system', // TO-DO: substituir pelo link correto
     featured: true,
+    comments:
+      'Primeiro contato que tive com VBA que veio de uma necessidade de ter um consolidado das informações de uma planilha de controle de pedidos.',
   },
   {
     id: 'proj-2',
-    title: 'Dashboard de KPIs Empresariais',
+    title: 'Dashboard de KPIs da Empresa',
     description:
-      'Dashboard interativo em Power BI com integração em tempo real de múltiplas fontes de dados. Visualização de indicadores de performance, alertas automáticos e análise preditiva.',
-    technologies: ['Power BI', 'SQL', 'Python', 'DAX'],
-    liveUrl: 'https://app.powerbi.com/dashboard-demo',
+      'Dashboard corporativo com dados diarios e com evolucao das metas de vendas da empresa.',
+    technologies: ['Excel', 'Power Query', 'DAX'],
+    githubUrl: 'https://app.powerbi.com/dashboard-demo', // TO-DO: substituir pelo link correto
     featured: true,
   },
   {

@@ -22,7 +22,7 @@ export const experiences: Experience[] = [
     startDate: '2022-03',
     endDate: '2024-03',
     description:
-      'Responsável por otimizar processos logísticos através de automação e análise de dados, focando em eficiência operacional e redução de custos. Assim como suporte em atividades administrativas e operacionais do setor.',
+      'Responsavel por atividades administrativas de deposito, como: entrada de materiais no sistema, controle de estoque, controle de envio de materiais a producao e suporte os demais setores. Responsável por otimizar processos logísticos através de automação e análise de dados, focando em eficiência operacional e redução de custos. Assim como suporte em atividades administrativas e operacionais do setor.',
     technologies: [
       'VBA',
       'Excel',
@@ -51,6 +51,7 @@ export const experiences: Experience[] = [
       'Excel',
       'Google Sheets',
       'Google Apps Script',
+      'JavaScript',
       'VBA',
       'Python',
     ],
@@ -59,6 +60,8 @@ export const experiences: Experience[] = [
       'Desenvolveu sistema de monitoramento de entrega de documentos de alunos, melhorando a eficiência do processo',
       'Desenvolveu automações e controles para facilitar atividades e melhorar a eficiência dos processos internos',
     ],
+    comments:
+      'Apesar de eu estar utilizando Python, a empresa utilizava o ambiente Google, o que me motivou a estudar Google Apps Script para desenvolver automações diretamente no Google Sheets.',
   },
   {
     id: 'exp-4',
@@ -74,5 +77,23 @@ export const experiences: Experience[] = [
       'Implementou soluções em Excel para otimização de processos, melhorando a eficiência do trabalho da secretaria',
       'Desenvolveu melhorias para macros existentes, aumentando a eficiência das automações',
     ],
+    comments:
+      'Aqui eu idetifiquei falhas em macros existentes e percebi que era limitacao do proprio VBA, o que me motivou a comecar a estudar outras linguagens de programacao, na ocasiao, Python.',
+  },
+  {
+    id: 'exp-5',
+    company: 'B&C Telecom',
+    position: 'Backoffice',
+    startDate: '2017-08',
+    endDate: '2020-03',
+    description:
+      'Responsável por operações de back office e suporte às equipes comerciais. Análise de documentação, geração de contratos e monitoramento de pedidos nos sistemas internos. Criação de planilhas automatizadas para coleta de indicadores de vendas e desenvolvimento de soluções que otimizaram processos administrativos.',
+    technologies: ['Excel', 'VBA'],
+    achievements: [
+      'Desenvolveu macros em VBA para automatizar tarefas administrativas, economizando tempo e reduzindo erros',
+      'Implementou soluções em Excel para otimização de processos, melhorando a eficiência do trabalho e economizando tempo nas rotinas diárias',
+    ],
+    comments:
+      'Primeira experiência profissional onde tive contato com VBA e automações para facilitar processos administrativos. Comecei como estagiário e fui efetivado como CLT após 10 meses.',
   },
 ]

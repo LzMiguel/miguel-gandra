@@ -56,9 +56,5 @@ export function generatePageMetadata(
       description: description || personalInfo.bio,
       url: `https://miguel-gandra.vercel.app${path || ''}`,
     },
-    twitter: {
-      title: `${title} | ${personalInfo.name}`,
-      description: description || personalInfo.bio,
-    },
   }
 }

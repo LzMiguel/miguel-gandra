@@ -1,6 +1,6 @@
 # Miguel Gandra - Desenvolvedor & Cientista de Dados
 
-Bem-vindo ao meu portfolio pessoal! Este é um projeto Next.js que mostra meu trabalho como desenvolvedor e cientista de dados, especializado em automação de processos, análise de riscos empresariais e desenvolvimento de soluções inovadoras.
+Bem-vindo ao meu portfolio pessoal! Este é um projeto Next.js que mostra meu trabalho como desenvolvedor e cientista de dados, especializado em automação de processos e desenvolvimento de soluções inovadoras.
 
 ## 🚀 Tecnologias Utilizadas
 
@@ -16,7 +16,7 @@ Bem-vindo ao meu portfolio pessoal! Este é um projeto Next.js que mostra meu tr
 
 Este portfolio inclui:
 
-- **Página Hero** - Introdução pessoal e destaque de habilidades
+- **Página Home** - Introdução pessoal e destaque de habilidades
 - **Sobre** - Detalhes sobre minha trajetória e especialidades
 - **Experiências** - Histórico profissional com tecnologias utilizadas
 - **Projetos** - Portfólio de projetos com demonstrações e links
@@ -26,9 +26,9 @@ Este portfolio inclui:
 
 ## 🛠️ Habilidades
 
-- **Linguagens**: VBA, Python, TypeScript, SQL
-- **Ferramentas de Análise**: Excel, Power BI, análise de dados
-- **Especialidades**: Automação de processos, análise de riscos empresariais, business intelligence
+- **Linguagens**: VBA, Python, Javascript, TypeScript, SQL
+- **Ferramentas de Análise**: Excel, Power BI, Spreadsheets, Jupyter Notebooks
+- **Especialidades**: Automação de processos, resolução de problemas, business intelligence
 - **Desenvolvimento**: Desenvolvimento web, APIs, integrações
 - **Auditoria**: Auditoria interna e análise de segurança
 

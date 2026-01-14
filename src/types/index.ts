@@ -7,6 +7,7 @@ export interface Experience {
   description: string
   technologies: string[]
   achievements?: string[]
+  comments?: string
 }
 
 export interface Education {
@@ -37,6 +38,7 @@ export interface Project {
   liveUrl?: string
   imageUrl?: string
   featured: boolean
+  comments?: string
 }
 
 export interface CodeSnippet {

@@ -5,7 +5,7 @@ export const courses: Course[] = [
     id: 'course-1',
     name: 'Web Moderno',
     provider: 'Cod3r',
-    completionDate: '2025-10',
+    completionDate: '2025-12',
     description:
       'Curso avançado em desenvolvimento web, abordando HTML, CSS, JavaScript e frameworks modernos.',
   },
