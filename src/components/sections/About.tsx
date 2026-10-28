@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { personalInfo } from '@/lib/data'
-import { Code, Database, TrendingUp, Shield } from 'lucide-react'
+import { Code, Database, TrendingUp } from 'lucide-react'
 
 const skills = [
   {
@@ -122,27 +122,27 @@ export function AboutSection() {
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           <div className="space-y-2">
-            <div className="text-3xl font-bold gradient-text">4+</div>
+            <div className="text-3xl font-bold gradient-text">{new Date().getFullYear() - 2017}+</div>
             <div className="text-sm text-muted-foreground">
               Anos de experiência
             </div>
           </div>
           <div className="space-y-2">
-            <div className="text-3xl font-bold gradient-text">20+</div>
+            <div className="text-3xl font-bold gradient-text">59</div>
             <div className="text-sm text-muted-foreground">
-              Projetos concluídos
+              Repositórios no GitHub
             </div>
           </div>
           <div className="space-y-2">
-            <div className="text-3xl font-bold gradient-text">10+</div>
+            <div className="text-3xl font-bold gradient-text">487</div>
             <div className="text-sm text-muted-foreground">
-              Automações criadas
+              Commits desde 2019
             </div>
           </div>
           <div className="space-y-2">
-            <div className="text-3xl font-bold gradient-text">700+</div>
+            <div className="text-3xl font-bold gradient-text">6</div>
             <div className="text-sm text-muted-foreground">
-              Horas economizadas
+              Linguagens (VBA a TypeScript)
             </div>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Github, Linkedin, Mail } from 'lucide-react'
+import { personalInfo } from '@/lib/data'
 
 export function Footer() {
   return (
@@ -60,7 +61,9 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="#"
+                  href={personalInfo.socialLinks.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   LinkedIn
@@ -68,7 +71,9 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="#"
+                  href={personalInfo.socialLinks.github}
+                target="_blank"
+                rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   GitHub
@@ -81,14 +86,18 @@ export function Footer() {
             <h3 className="text-sm font-semibold">Conecte-se</h3>
             <div className="flex space-x-3">
               <a
-                href="#"
+                href={personalInfo.socialLinks.github}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
                 <Github className="h-5 w-5" />
                 <span className="sr-only">GitHub</span>
               </a>
               <a
-                href="#"
+                href={personalInfo.socialLinks.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
                 <Linkedin className="h-5 w-5" />

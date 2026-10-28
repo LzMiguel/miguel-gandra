@@ -25,7 +25,7 @@ export function ProjectsPreview() {
             Projetos em destaque
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Soluções que desenvolvei para resolver problemas reais do mundo dos
+            Soluções que desenvolvi para resolver problemas reais do mundo dos
             negócios
           </p>
         </div>

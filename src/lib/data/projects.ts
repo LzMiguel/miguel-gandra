@@ -2,59 +2,51 @@ import { Project } from '@/types'
 
 export const projects: Project[] = [
   {
-    id: 'proj-1',
-    title: 'Automacao de coleta de dados de planilha de cotrole',
+    id: 'proj-agenda-aqui',
+    title: 'Agenda Aqui',
     description:
-      'Planilha Excel com VBA para automação da coleta e análise de dados de pedidos e avaliacao de metas.',
-    technologies: ['Excel', 'VBA'],
-    githubUrl: 'https://github.com/luizmiguel/risk-assessment-system', // TO-DO: substituir pelo link correto
-    featured: true,
-    comments:
-      'Primeiro contato que tive com VBA que veio de uma necessidade de ter um consolidado das informações de uma planilha de controle de pedidos.',
-  },
-  {
-    id: 'proj-2',
-    title: 'Dashboard de KPIs da Empresa',
-    description:
-      'Dashboard corporativo com dados diarios e com evolucao das metas de vendas da empresa.',
-    technologies: ['Excel', 'Power Query', 'DAX'],
-    githubUrl: 'https://app.powerbi.com/dashboard-demo', // TO-DO: substituir pelo link correto
+      'Plataforma SaaS multi-tenant de agendamentos online: donos de negócio criam agendas configuráveis (horários semanais, datas específicas, vagas por sessão, formulário dinâmico) e clientes agendam com ou sem login.',
+    technologies: [
+      'Next.js 16',
+      'TypeScript',
+      'Prisma',
+      'PostgreSQL',
+      'NextAuth',
+      'Zod',
+      'Tailwind CSS',
+    ],
     featured: true,
   },
   {
-    id: 'proj-3',
-    title: 'Automação de Processos de Auditoria',
+    id: 'proj-bino-servicos',
+    title: 'Bino Serviços',
     description:
-      'Sistema VBA para automatização de processos de auditoria interna, incluindo checklist digital, análise de não-conformidades e geração de relatórios padronizados.',
-    technologies: ['VBA', 'Excel', 'Access', 'Business Intelligence'],
-    githubUrl: 'https://github.com/luizmiguel/audit-automation',
+      'Marketplace de fretes e transportes que conecta clientes e caminhoneiros: solicitação de fretes, lances competitivos, aceite pelo cliente, perfil do motorista e avaliações. Monorepo fullstack com API GraphQL.',
+    technologies: [
+      'NestJS',
+      'GraphQL',
+      'Next.js 16',
+      'Prisma',
+      'PostgreSQL',
+      'Turborepo',
+    ],
     featured: true,
   },
   {
-    id: 'proj-4',
-    title: 'Analisador de Supply Chain',
+    id: 'proj-gymnoter',
+    title: 'GymNoter',
     description:
-      'Ferramenta para análise e otimização de cadeia de suprimentos utilizando modelo SCOR, com simulação de cenários e recomendações automatizadas.',
-    technologies: ['Python', 'Pandas', 'Matplotlib', 'Supply Chain Analytics'],
-    githubUrl: 'https://github.com/luizmiguel/supply-chain-analyzer',
-    featured: false,
+      'App de treino offline para celular e web: rotinas, registro de séries, cronômetro e sugestão de carga a partir do histórico, estimando o 1RM pela fórmula de Epley.',
+    technologies: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
+    featured: true,
   },
   {
-    id: 'proj-5',
-    title: 'Sistema de Notificações Inteligentes',
+    id: 'proj-md-to-html',
+    title: 'Markdown to HTML',
     description:
-      'Aplicação para envio de notificações automatizadas baseadas em regras de negócio, integração com múltiplas APIs e sistemas de monitoramento.',
-    technologies: ['VBA', 'JSON', 'REST APIs', 'Excel'],
-    githubUrl: 'https://github.com/luizmiguel/smart-notifications',
-    featured: false,
-  },
-  {
-    id: 'proj-6',
-    title: 'Genealogy Research Tool',
-    description:
-      'Ferramenta desenvolvida para pesquisa genealógica automatizada, com integração de bases de dados públicas e geração de árvores familiares.',
-    technologies: ['Python', 'Web Scraping', 'Data Analysis', 'Genealogy'],
-    githubUrl: 'https://github.com/luizmiguel/genealogy-tool',
+      'Conversor de Markdown para HTML com pré-visualização em tempo real: mostra o código HTML gerado e a página renderizada em abas separadas.',
+    technologies: ['Next.js 16', 'React 19', 'Tailwind CSS', 'Radix UI'],
+    githubUrl: 'https://github.com/LzMiguel/md-to-html',
     featured: false,
   },
 ]

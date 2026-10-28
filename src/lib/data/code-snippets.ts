@@ -2,151 +2,154 @@ import { CodeSnippet } from '@/types'
 
 export const codeSnippets: CodeSnippet[] = [
   {
-    id: 'snippet-1',
-    title: 'Validação Automática de Dados com VBA',
+    id: 'snippet-sap-connection',
+    title: 'Conexão com o SAP GUI via VBA',
     description:
-      'Sistema de validação que verifica integridade de dados em planilhas, com logging de erros e notificações automáticas.',
+      'Obtém a conexão do SAP GUI Scripting a partir do Excel, com tratamento de erro, e reaproveita ou cria a sessão necessária aguardando a abertura.',
     language: 'vba',
-    code: `Function ValidarDados(ws As Worksheet, intervalo As Range) As Boolean
-    Dim cell As Range
-    Dim erros As Collection
-    Set erros = New Collection
-    
-    For Each cell In intervalo
-        If IsEmpty(cell.Value) Then
-            erros.Add "Célula vazia: " & cell.Address
-        ElseIf Not IsNumeric(cell.Value) And cell.Column = 2 Then
-            erros.Add "Valor não numérico: " & cell.Address
-        End If
-    Next cell
-    
-    If erros.Count > 0 Then
-        LogErros erros
-        ValidarDados = False
-    Else
-        ValidarDados = True
+    code: `Option Explicit
+
+' Retorna a primeira conexão aberta do SAP GUI Scripting
+Function GetSapConnection() As Object
+    Dim SapGuiApp As Object
+
+    On Error Resume Next
+    Set SapGuiApp = GetObject("SAPGUI")
+    If Err.Number <> 0 Then
+        MsgBox "Erro ao tentar conectar ao SAP", vbRetryCancel, "Erro de Script"
+        Exit Function
     End If
-End Function`,
-    tags: ['VBA', 'Excel', 'Validação', 'Automação'],
-    createdAt: '2024-10-01',
-  },
-  {
-    id: 'snippet-2',
-    title: 'Análise de Riscos com Python',
-    description:
-      'Algoritmo para cálculo automático de matriz de riscos com análise estatística e visualização de resultados.',
-    language: 'python',
-    code: `import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
+    On Error GoTo 0
 
-class RiskAnalyzer:
-    def __init__(self, data):
-        self.data = pd.DataFrame(data)
-        self.risk_matrix = None
-    
-    def calculate_risk_score(self, probability, impact):
-        """Calcula score de risco baseado em probabilidade e impacto"""
-        return probability * impact
-    
-    def generate_matrix(self):
-        """Gera matriz de riscos com classificação automática"""
-        self.data['risk_score'] = self.data.apply(
-            lambda x: self.calculate_risk_score(x['probability'], x['impact']), 
-            axis=1
-        )
-        
-        # Classificação de riscos
-        conditions = [
-            self.data['risk_score'] <= 4,
-            (self.data['risk_score'] > 4) & (self.data['risk_score'] <= 10),
-            self.data['risk_score'] > 10
-        ]
-        choices = ['Baixo', 'Médio', 'Alto']
-        self.data['classification'] = np.select(conditions, choices)
-        
-        return self.data
-    
-    def plot_risk_matrix(self):
-        """Visualiza matriz de riscos"""
-        plt.figure(figsize=(10, 8))
-        scatter = plt.scatter(
-            self.data['probability'], 
-            self.data['impact'],
-            c=self.data['risk_score'], 
-            cmap='Reds',
-            s=100,
-            alpha=0.7
-        )
-        plt.colorbar(scatter, label='Risk Score')
-        plt.xlabel('Probabilidade')
-        plt.ylabel('Impacto')
-        plt.title('Matriz de Avaliação de Riscos')
-        plt.grid(True, alpha=0.3)
-        plt.show()
-
-# Exemplo de uso
-risk_data = [
-    {'id': 1, 'risk': 'Falha de Sistema', 'probability': 3, 'impact': 4},
-    {'id': 2, 'risk': 'Erro Humano', 'probability': 4, 'impact': 3},
-    {'id': 3, 'risk': 'Cyber Attack', 'probability': 2, 'impact': 5}
-]
-
-analyzer = RiskAnalyzer(risk_data)
-result = analyzer.generate_matrix()
-analyzer.plot_risk_matrix()`,
-    tags: ['Python', 'Data Science', 'Risk Analysis', 'Matplotlib'],
-    createdAt: '2024-09-28',
-  },
-  {
-    id: 'snippet-3',
-    title: 'Integração JSON com VBA',
-    description:
-      'Parser JSON customizado para VBA que converte dados JSON em objetos manipuláveis no Excel.',
-    language: 'vba',
-    code: `Public Function ParseJSON(jsonString As String) As Object
-    Set ParseJSON = CreateObject("Scripting.Dictionary")
-    
-    ' Remove espaços e quebras de linha
-    jsonString = Replace(jsonString, vbCrLf, "")
-    jsonString = Replace(jsonString, " ", "")
-    
-    ' Verifica se é um objeto JSON válido
-    If Left(jsonString, 1) = "{" And Right(jsonString, 1) = "}" Then
-        jsonString = Mid(jsonString, 2, Len(jsonString) - 2)
-        
-        Dim pairs As Variant
-        pairs = Split(jsonString, ",")
-        
-        Dim i As Integer
-        For i = 0 To UBound(pairs)
-            Dim pair As Variant
-            pair = Split(pairs(i), ":")
-            
-            If UBound(pair) = 1 Then
-                Dim key As String
-                Dim value As String
-                key = Replace(pair(0), Chr(34), "") ' Remove aspas
-                value = Replace(pair(1), Chr(34), "") ' Remove aspas
-                ParseJSON.Add key, value
-            End If
-        Next i
-    End If
+    Set GetSapConnection = SapGuiApp.GetScriptingEngine.Connections.Item(0)
+    Set SapGuiApp = Nothing
 End Function
 
-Sub ExemploUsoJSON()
-    Dim jsonData As String
-    jsonData = "{""nome"":""João"",""idade"":""30"",""cidade"":""Rio""}"
-    
-    Dim obj As Object
-    Set obj = ParseJSON(jsonData)
-    
-    Debug.Print obj("nome")    ' Saída: João
-    Debug.Print obj("idade")   ' Saída: 30
-    Debug.Print obj("cidade")  ' Saída: Rio
+' Procura a sessão SESSION_MANAGER; se não existir, cria e espera abrir
+Function GetSessionManager() As Object
+    Dim connection As Object
+    Dim session As Object
+    Dim found As Boolean
+    Dim count As Integer
+
+    Set connection = GetSapConnection()
+
+    For Each session In connection.Children
+        If session.info.transaction = "SESSION_MANAGER" Then
+            found = True
+            Exit For
+        End If
+    Next session
+
+    If Not found Then
+        count = connection.Children.Count
+        connection.Children(0).createsession
+        Do While count = connection.Children.Count
+            DoEvents
+        Loop
+        For Each session In connection.Children
+            If session.info.transaction = "SESSION_MANAGER" Then Exit For
+        Next session
+    End If
+
+    Set GetSessionManager = session
+End Function`,
+    tags: ['VBA', 'Excel', 'SAP', 'Automação'],
+    createdAt: '2023-08-04',
+  },
+  {
+    id: 'snippet-vba-print-pdf',
+    title: 'Imprimir PDF e fechar o Acrobat com VBA',
+    description:
+      'Envia um PDF para impressão e fecha a janela do Acrobat usando a API do Windows, com compatibilidade VBA7/32 bits e timeout.',
+    language: 'vba',
+    code: `Option Explicit
+
+#If VBA7 Then
+    Private Declare PtrSafe Function FindWindow Lib "user32.dll" Alias "FindWindowA" (ByVal lpClassName As String, ByVal lpWindowName As String) As LongPtr
+    Private Declare PtrSafe Sub Sleep Lib "kernel32.dll" (ByVal dwMilliseconds As Long)
+    Private Declare PtrSafe Function SendMessage Lib "user32" Alias "SendMessageA" (ByVal hWnd As LongPtr, ByVal wMsg As Long, ByVal wParam As Long, lParam As Long) As Long
+#Else
+    Private Declare Function FindWindow Lib "user32.dll" Alias "FindWindowA" (ByVal lpClassName As String, ByVal lpWindowName As String) As Long
+    Private Declare Sub Sleep Lib "kernel32.dll" (ByVal dwMilliseconds As Long)
+    Private Declare Function SendMessage Lib "user32" Alias "SendMessageA" (ByVal hWnd As Long, ByVal wMsg As Long, ByVal wParam As Long, lParam As Long) As Long
+#End If
+
+Public Sub Print_and_Close_PDF(PDFfullName As String)
+    Print_PDF PDFfullName
+    Find_and_Close_PDF_Window
+End Sub
+
+Private Sub Print_PDF(PDFfullName As String)
+    Dim folder As String, file As String
+    folder = Left(PDFfullName, InStrRev(PDFfullName, "\\"))
+    file = Mid(PDFfullName, InStrRev(PDFfullName, "\\") + 1)
+    CreateObject("Shell.Application").Namespace(folder).Items.Item(file).InvokeVerb "Print"
+End Sub
+
+Private Sub Find_and_Close_PDF_Window()
+    #If VBA7 Then
+        Dim hWnd As LongPtr
+    #Else
+        Dim hWnd As Long
+    #End If
+    Const WM_CLOSE As Long = &H10
+    Dim timeOutTime As Date
+
+    timeOutTime = DateAdd("s", 3, Now)
+    Do
+        DoEvents
+        hWnd = FindWindow("AcrobatSDIWindow", vbNullString)
+        Sleep 100
+    Loop Until hWnd <> 0 Or Now > timeOutTime
+
+    If hWnd <> 0 Then
+        Sleep 1000
+        SendMessage hWnd, WM_CLOSE, 0&, 0&
+    Else
+        MsgBox "Janela do Acrobat não encontrada"
+    End If
 End Sub`,
-    tags: ['VBA', 'JSON', 'API', 'Integration'],
-    createdAt: '2024-09-25',
+    tags: ['VBA', 'Windows API', 'Automação', 'PDF'],
+    createdAt: '2024-02-08',
+  },
+  {
+    id: 'snippet-gymnoter-epley',
+    title: 'Sugestão de carga com a fórmula de Epley',
+    description:
+      'Do GymNoter: estima o 1RM a partir da última série e sugere cargas de aquecimento, reconhecimento e trabalho, arredondadas para 0,5 kg.',
+    language: 'typescript',
+    code: `// 1RM = peso * (1 + repetições / 30)
+export const calculate1RM = (weight: number, reps: number): number => {
+  if (reps === 1) return weight
+  return weight * (1 + reps / 30)
+}
+
+// % do 1RM conforme o objetivo (repetições-alvo)
+export const get1RMPercentage = (reps: number): number => {
+  if (reps <= 1) return 0.95
+  if (reps <= 3) return 0.9
+  if (reps <= 5) return 0.85
+  if (reps <= 8) return 0.8
+  if (reps <= 12) return 0.75
+  if (reps <= 15) return 0.7
+  return 0.65
+}
+
+// Aquecimento: 40% do 1RM na 1ª série, +5% a cada série seguinte
+export const calculateWarmupWeight = (
+  oneRM: number,
+  setNumber: number = 1,
+): number => {
+  const percentage = 0.4 + (setNumber - 1) * 0.05
+  return Math.round(oneRM * percentage * 2) / 2 // múltiplos de 0,5 kg
+}
+
+export const calculateWorkingWeight = (
+  oneRM: number,
+  targetReps: number,
+): number => Math.round(oneRM * get1RMPercentage(targetReps) * 2) / 2`,
+    tags: ['TypeScript', 'React Native', 'Treino'],
+    createdAt: '2026-02-01',
   },
 ]

@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import { personalInfo } from './data'
 
+export const siteUrl = 'https://miguel-gandra.vercel.app'
+
 export const defaultMetadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${personalInfo.name} - ${personalInfo.title}`,
     template: `%s | ${personalInfo.name}`,
@@ -25,10 +28,15 @@ export const defaultMetadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
-    url: 'https://miguel-gandra.vercel.app',
+    url: siteUrl,
     title: `${personalInfo.name} - ${personalInfo.title}`,
     description: personalInfo.bio,
     siteName: `Portfolio - ${personalInfo.name}`,
+  },
+  twitter: {
+    card: 'summary',
+    title: `${personalInfo.name} - ${personalInfo.title}`,
+    description: personalInfo.bio,
   },
   robots: {
     index: true,
@@ -54,7 +62,7 @@ export function generatePageMetadata(
     openGraph: {
       title: `${title} | ${personalInfo.name}`,
       description: description || personalInfo.bio,
-      url: `https://miguel-gandra.vercel.app${path || ''}`,
+      url: `${siteUrl}${path || ''}`,
     },
   }
 }

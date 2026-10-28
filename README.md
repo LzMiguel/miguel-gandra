@@ -19,9 +19,9 @@ Este portfolio inclui:
 - **Página Home** - Introdução pessoal e destaque de habilidades
 - **Sobre** - Detalhes sobre minha trajetória e especialidades
 - **Experiências** - Histórico profissional com tecnologias utilizadas
-- **Projetos** - Portfólio de projetos com demonstrações e links
-- **Seção de Snippets de Código** - Exemplos de código em diferentes linguagens
-- **Página de Contato** - Formulário para entrar em contato
+- **Projetos** - Projetos reais (Agenda Aqui, Bino Serviços, GymNoter, Markdown to HTML)
+- **Seção de Snippets de Código** - Trechos reais em VBA (SAP GUI Scripting, API do Windows) e TypeScript
+- **Página de Contato** - E-mail e redes sociais
 - **Design Responsivo** - Funciona perfeitamente em todos os dispositivos
 
 ## 🛠️ Habilidades
