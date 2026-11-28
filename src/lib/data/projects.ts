@@ -41,6 +41,15 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: 'proj-xlsm-inspector',
+    title: 'XLSM Inspector',
+    description:
+      'App desktop 100% offline que transforma planilhas Excel em texto pronto para IA: extrai fórmulas, código VBA e consultas Power Query, exporta em Markdown e JSON e nunca executa macros.',
+    technologies: ['Tauri', 'Rust', 'React 19', 'TypeScript', 'Tailwind CSS'],
+    githubUrl: 'https://github.com/LzMiguel/xlsm-inspector',
+    featured: true,
+  },
+  {
     id: 'proj-md-to-html',
     title: 'Markdown to HTML',
     description:

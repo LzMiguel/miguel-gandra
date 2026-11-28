@@ -18,11 +18,11 @@ export const experiences: Experience[] = [
   {
     id: 'exp-2',
     company: 'Merck Group',
-    position: 'Estagio em logística',
+    position: 'Estágio em logística',
     startDate: '2022-03',
     endDate: '2024-03',
     description:
-      'Responsavel por atividades administrativas de deposito, como: entrada de materiais no sistema, controle de estoque, controle de envio de materiais a producao e suporte os demais setores. Responsável por otimizar processos logísticos através de automação e análise de dados, focando em eficiência operacional e redução de custos. Assim como suporte em atividades administrativas e operacionais do setor.',
+      'Responsável por atividades administrativas de depósito, como: entrada de materiais no sistema, controle de estoque, controle de envio de materiais à produção e suporte aos demais setores. Responsável por otimizar processos logísticos através de automação e análise de dados, focando em eficiência operacional e redução de custos. Assim como suporte em atividades administrativas e operacionais do setor.',
     technologies: [
       'VBA',
       'Excel',
@@ -78,7 +78,7 @@ export const experiences: Experience[] = [
       'Desenvolveu melhorias para macros existentes, aumentando a eficiência das automações',
     ],
     comments:
-      'Aqui eu idetifiquei falhas em macros existentes e percebi que era limitacao do proprio VBA, o que me motivou a comecar a estudar outras linguagens de programacao, na ocasiao, Python.',
+      'Aqui eu identifiquei falhas em macros existentes e percebi que era limitação do próprio VBA, o que me motivou a começar a estudar outras linguagens de programacao, na ocasião, Python.',
   },
   {
     id: 'exp-5',

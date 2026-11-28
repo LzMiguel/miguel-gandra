@@ -6,6 +6,7 @@ export function formatDate(date: string): string {
   return new Date(date).toLocaleDateString('pt-BR', {
     year: 'numeric',
     month: 'long',
+    timeZone: 'UTC',
   })
 }
 

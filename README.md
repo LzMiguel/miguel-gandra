@@ -1,10 +1,10 @@
 # Miguel Gandra - Desenvolvedor & Cientista de Dados
 
-Bem-vindo ao meu portfolio pessoal! Este é um projeto Next.js que mostra meu trabalho como desenvolvedor e cientista de dados, especializado em automação de processos e desenvolvimento de soluções inovadoras.
+Bem-vindo ao meu portfólio pessoal! Este é um projeto Next.js que mostra meu trabalho como desenvolvedor e cientista de dados, especializado em automação de processos e desenvolvimento de soluções inovadoras.
 
 ## 🚀 Tecnologias Utilizadas
 
-- **[Next.js 15](https://nextjs.org/)** - Framework React para produção
+- **[Next.js 16](https://nextjs.org/)** - Framework React para produção
 - **[React 19](https://reactjs.org/)** - Biblioteca JavaScript para interfaces de usuário
 - **[TypeScript](https://www.typescriptlang.org/)** - Superset de JavaScript com tipagem estática
 - **[Tailwind CSS](https://tailwindcss.com/)** - Framework CSS utilitário para estilização rápida
@@ -14,13 +14,13 @@ Bem-vindo ao meu portfolio pessoal! Este é um projeto Next.js que mostra meu tr
 
 ## ✨ Funcionalidades
 
-Este portfolio inclui:
+Este portfólio inclui:
 
 - **Página Home** - Introdução pessoal e destaque de habilidades
 - **Sobre** - Detalhes sobre minha trajetória e especialidades
 - **Experiências** - Histórico profissional com tecnologias utilizadas
-- **Projetos** - Projetos reais (Agenda Aqui, Bino Serviços, GymNoter, Markdown to HTML)
-- **Seção de Snippets de Código** - Trechos reais em VBA (SAP GUI Scripting, API do Windows) e TypeScript
+- **Projetos** - Projetos reais (Agenda Aqui, Bino Serviços, GymNoter, XLSM Inspector, Markdown to HTML)
+- **Seção de Snippets de Código** - Trechos reais em VBA (SAP GUI Scripting, API do Windows), TypeScript e Python
 - **Página de Contato** - E-mail e redes sociais
 - **Design Responsivo** - Funciona perfeitamente em todos os dispositivos
 
@@ -32,60 +32,12 @@ Este portfolio inclui:
 - **Desenvolvimento**: Desenvolvimento web, APIs, integrações
 - **Auditoria**: Auditoria interna e análise de segurança
 
-## 📦 Instalação Local
-
-Siga estes passos para rodar o projeto localmente:
-
-```bash
-# Clone o repositório
-git clone https://github.com/LzMiguel/miguel-gandra.git
-
-# Entre no diretório do projeto
-cd miguel-gandra
-
-# Instale as dependências
-npm install
-
-# Inicie o servidor de desenvolvimento
-npm run dev
-```
-
-O projeto estará disponível em [http://localhost:3000](http://localhost:3000)
-
-## 🧪 Scripts Disponíveis
-
-- `npm run dev` - Inicia o servidor de desenvolvimento com Turbopack
-- `npm run build` - Cria uma versão de produção otimizada
-- `npm run start` - Inicia o servidor de produção local
-- `npm run lint` - Executa o linting do código
-
-## 🚀 Deploy
-
-Este projeto está configurado para deploy contínuo no Vercel. Para fazer deploy:
-
-1. Faça push das alterações para o branch principal
-2. O Vercel irá automaticamente fazer build e deploy do seu projeto
-
-## 🤝 Contribuições
-
-Contribuições são bem-vindas! Sinta-se à vontade para abrir issues ou pull requests.
-
-1. Fork o projeto
-2. Crie uma branch com sua feature (`git checkout -b feature/nova-feature`)
-3. Faça commit das suas alterações (`git commit -m 'Adiciona nova feature'`)
-4. Faça push para a branch (`git push origin feature/nova-feature`)
-5. Abra um Pull Request
-
 ## 📧 Contato
 
 - **Nome**: Miguel Gandra
 - **Email**: <miguel.gandra10@gmail.com>
 - **GitHub**: [LzMiguel](https://github.com/LzMiguel)
 - **LinkedIn**: [miguelgandra](https://linkedin.com/in/miguelgandra)
-
-## 📄 Licença
-
-Este projeto é licenciado sob a MIT License - veja o arquivo [LICENSE](LICENSE) para detalhes.
 
 ---
 
