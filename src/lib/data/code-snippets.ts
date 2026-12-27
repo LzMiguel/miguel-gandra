@@ -114,45 +114,6 @@ End Sub`,
     createdAt: '2024-02-08',
   },
   {
-    id: 'snippet-gymnoter-epley',
-    title: 'Sugestão de carga com a fórmula de Epley',
-    description:
-      'Do GymNoter: estima o 1RM a partir da última série e sugere cargas de aquecimento, reconhecimento e trabalho, arredondadas para 0,5 kg.',
-    language: 'typescript',
-    code: `// 1RM = peso * (1 + repetições / 30)
-export const calculate1RM = (weight: number, reps: number): number => {
-  if (reps === 1) return weight
-  return weight * (1 + reps / 30)
-}
-
-// % do 1RM conforme o objetivo (repetições-alvo)
-export const get1RMPercentage = (reps: number): number => {
-  if (reps <= 1) return 0.95
-  if (reps <= 3) return 0.9
-  if (reps <= 5) return 0.85
-  if (reps <= 8) return 0.8
-  if (reps <= 12) return 0.75
-  if (reps <= 15) return 0.7
-  return 0.65
-}
-
-// Aquecimento: 40% do 1RM na 1ª série, +5% a cada série seguinte
-export const calculateWarmupWeight = (
-  oneRM: number,
-  setNumber: number = 1,
-): number => {
-  const percentage = 0.4 + (setNumber - 1) * 0.05
-  return Math.round(oneRM * percentage * 2) / 2 // múltiplos de 0,5 kg
-}
-
-export const calculateWorkingWeight = (
-  oneRM: number,
-  targetReps: number,
-): number => Math.round(oneRM * get1RMPercentage(targetReps) * 2) / 2`,
-    tags: ['TypeScript', 'React Native', 'Treino'],
-    createdAt: '2026-02-01',
-  },
-  {
     id: 'snippet-extract-flow',
     title: 'Documentar fluxos do Power Automate',
     description:

@@ -87,6 +87,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                   >
                     <Github className="h-5 w-5" />
+                    <span className="sr-only">GitHub</span>
                   </a>
                 </Button>
                 <Button
@@ -100,6 +101,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                   >
                     <Linkedin className="h-5 w-5" />
+                    <span className="sr-only">LinkedIn</span>
                   </a>
                 </Button>
                 <Button
@@ -109,6 +111,7 @@ export default function ContactPage() {
                 >
                   <a href={`mailto:${personalInfo.email}`}>
                     <Mail className="h-5 w-5" />
+                    <span className="sr-only">Email</span>
                   </a>
                 </Button>
               </div>

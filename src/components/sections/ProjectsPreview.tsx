@@ -82,6 +82,7 @@ export function ProjectsPreview() {
                         rel="noopener noreferrer"
                       >
                         <Github className="h-4 w-4" />
+                        <span className="sr-only">GitHub</span>
                       </a>
                     </Button>
                   )}
@@ -97,6 +98,7 @@ export function ProjectsPreview() {
                         rel="noopener noreferrer"
                       >
                         <ExternalLink className="h-4 w-4" />
+                        <span className="sr-only">Demo</span>
                       </a>
                     </Button>
                   )}

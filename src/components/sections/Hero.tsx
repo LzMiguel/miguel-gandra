@@ -27,7 +27,7 @@ export function HeroSection() {
           {/* Avatar placeholder - você pode adicionar sua foto depois */}
           <div className="mx-auto w-32 h-32 rounded-full bg-gradient-to-br from-primary to-accent p-1">
             <div className="w-full h-full rounded-full bg-background flex items-center justify-center">
-              <span className="text-4xl font-bold gradient-text">LM</span>
+              <span className="text-4xl font-bold gradient-text">MG</span>
             </div>
           </div>
 

@@ -64,7 +64,7 @@ export function SnippetsClient() {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 gap-8">
           {filteredSnippets.map((snippet, index) => (
             <Card
               key={snippet.id}

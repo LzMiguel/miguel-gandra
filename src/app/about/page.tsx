@@ -104,6 +104,12 @@ export default function AboutPage() {
                     </div>
                   )}
 
+                  {experience.comments && (
+                    <p className="mb-6 border-l-2 border-primary pl-4 text-sm italic text-muted-foreground leading-relaxed">
+                      {experience.comments}
+                    </p>
+                  )}
+
                   <div className="space-y-3">
                     <h4 className="font-semibold text-sm">
                       Tecnologias utilizadas:

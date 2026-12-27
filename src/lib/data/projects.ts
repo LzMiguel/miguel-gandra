@@ -33,14 +33,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: 'proj-gymnoter',
-    title: 'GymNoter',
-    description:
-      'App de treino offline para celular e web: rotinas, registro de séries, cronômetro e sugestão de carga a partir do histórico, estimando o 1RM pela fórmula de Epley.',
-    technologies: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
-    featured: true,
-  },
-  {
     id: 'proj-xlsm-inspector',
     title: 'XLSM Inspector',
     description:

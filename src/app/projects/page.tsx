@@ -174,6 +174,7 @@ export default function ProjectsPage() {
                             rel="noopener noreferrer"
                           >
                             <Github className="h-4 w-4" />
+                            <span className="sr-only">GitHub</span>
                           </a>
                         </Button>
                       )}
@@ -189,6 +190,7 @@ export default function ProjectsPage() {
                             rel="noopener noreferrer"
                           >
                             <ExternalLink className="h-4 w-4" />
+                            <span className="sr-only">Demo</span>
                           </a>
                         </Button>
                       )}

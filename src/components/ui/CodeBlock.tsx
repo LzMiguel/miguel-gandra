@@ -30,6 +30,7 @@ export function CodeBlock({ code, language, title }: CodeBlockProps) {
             variant="ghost"
             size="sm"
             onClick={handleCopy}
+            aria-label="Copiar código"
             className="opacity-0 group-hover:opacity-100 transition-opacity"
           >
             {copied ? (
@@ -45,6 +46,17 @@ export function CodeBlock({ code, language, title }: CodeBlockProps) {
         <SyntaxHighlighter
           language={language}
           style={vscDarkPlus}
+          showLineNumbers
+          wrapLongLines
+          // a lib põe display:flex na linha, o que quebra o wrap em colunas
+          lineProps={{
+            style: { display: 'block', paddingLeft: '3.5em', textIndent: '-3.5em' },
+          }}
+          lineNumberStyle={{ minWidth: '3.5em', textIndent: 0 }}
+          codeTagProps={{
+            className: `language-${language}`,
+            style: { overflowWrap: 'anywhere' },
+          }}
           customStyle={{
             margin: 0,
             borderRadius: title ? '0 0 0.5rem 0.5rem' : '0.5rem',
@@ -59,6 +71,7 @@ export function CodeBlock({ code, language, title }: CodeBlockProps) {
             variant="ghost"
             size="sm"
             onClick={handleCopy}
+            aria-label="Copiar código"
             className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity"
           >
             {copied ? (

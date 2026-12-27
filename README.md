@@ -19,8 +19,8 @@ Este portfólio inclui:
 - **Página Home** - Introdução pessoal e destaque de habilidades
 - **Sobre** - Detalhes sobre minha trajetória e especialidades
 - **Experiências** - Histórico profissional com tecnologias utilizadas
-- **Projetos** - Projetos reais (Agenda Aqui, Bino Serviços, GymNoter, XLSM Inspector, Markdown to HTML)
-- **Seção de Snippets de Código** - Trechos reais em VBA (SAP GUI Scripting, API do Windows), TypeScript e Python
+- **Projetos** - Projetos reais (Agenda Aqui, Bino Serviços, XLSM Inspector, Markdown to HTML)
+- **Seção de Snippets de Código** - Trechos reais em VBA (SAP GUI Scripting, API do Windows) e Python
 - **Página de Contato** - E-mail e redes sociais
 - **Design Responsivo** - Funciona perfeitamente em todos os dispositivos
 

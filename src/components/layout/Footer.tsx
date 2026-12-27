@@ -5,7 +5,7 @@ import { personalInfo } from '@/lib/data'
 export function Footer() {
   return (
     <footer className="border-t bg-background">
-      <div className="container max-w-screen-2xl py-8">
+      <div className="container mx-auto px-4 max-w-screen-2xl py-8">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
           <div className="space-y-3">
             <div className="flex items-center space-x-2">

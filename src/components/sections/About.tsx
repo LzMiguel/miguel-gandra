@@ -1,14 +1,20 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { personalInfo } from '@/lib/data'
-import { Code, Database, TrendingUp } from 'lucide-react'
+import { Code, Database, Globe, TrendingUp } from 'lucide-react'
 
 const skills = [
   {
     category: 'Desenvolvimento',
     icon: Code,
-    skills: ['VBA', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'JSON'],
+    skills: ['VBA', 'Python', 'JavaScript', 'TypeScript', 'SQL'],
     color: 'text-primary',
+  },
+  {
+    category: 'Web',
+    icon: Globe,
+    skills: ['React', 'Next.js', 'NestJS', 'PostgreSQL', 'Prisma'],
+    color: 'text-accent',
   },
   {
     category: 'Data Science',
@@ -120,7 +126,7 @@ export function AboutSection() {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div className="grid grid-cols-2 gap-8 text-center">
           <div className="space-y-2">
             <div className="text-3xl font-bold gradient-text">{new Date().getFullYear() - 2017}+</div>
             <div className="text-sm text-muted-foreground">
@@ -128,19 +134,7 @@ export function AboutSection() {
             </div>
           </div>
           <div className="space-y-2">
-            <div className="text-3xl font-bold gradient-text">59</div>
-            <div className="text-sm text-muted-foreground">
-              Repositórios no GitHub
-            </div>
-          </div>
-          <div className="space-y-2">
-            <div className="text-3xl font-bold gradient-text">487</div>
-            <div className="text-sm text-muted-foreground">
-              Commits desde 2019
-            </div>
-          </div>
-          <div className="space-y-2">
-            <div className="text-3xl font-bold gradient-text">6</div>
+            <div className="text-3xl font-bold gradient-text">5</div>
             <div className="text-sm text-muted-foreground">
               Linguagens (VBA a TypeScript)
             </div>
